@@ -18,7 +18,8 @@ Keep this short. Anything shared between repos belongs in the knowledge base.
 
 - Run locally: `cp .env.dist .env`, then `docker compose up -d --build`. Never run `npm` on the host; use `docker compose exec app …`.
 - Test: `docker compose exec app npm run test` (Jest, beside the code) and `docker compose exec app npm run test:functional` (cucumber-js, `features/`).
-- Deploy: bump `package.json` `version` in every PR. Merging to `main` tags the version and pushes the production image to GitHub Container Registry.
+- Versions: title every PR as a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) (`feat: …`, `fix(scope): …`, `feat!: …`) and never edit `version` in `package.json`. The `version` check sets it on the PR from `main` and the title: `feat` raises the minor version, a `!` before the colon the major version, and every other type (`build`, `chore`, `ci`, `docs`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`) the patch version. Any other title fails the check. It commits to the PR branch, and after each merge to `main` the `update-pull-requests` workflow merges `main` into every open PR, so pull before you push. PRs are squashed under their title.
+- Deploy: merging to `main` tags the version and pushes the production image to GitHub Container Registry.
 - No database by design: positions live in a cache store keyed by callsign, and the receiver restarts empty. Don't add persistence without a decision in the knowledge base.
 - The position payload is what the Transponder in the field sends. Don't make breaking changes to it.
 
