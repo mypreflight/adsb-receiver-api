@@ -1,10 +1,11 @@
 {
   "name": "adsb-receiver-api",
-  "version": "0.5.0",
-  "description": "Repository contains an ADS-B receiver API that receives data from virtual, flight-simulator-based sources.",
-  "author": "oskarbarcz",
+  "version": "1.2.6",
+  "description": "The ADS-B receiver server component for the MyPreflight platform.",
+  "author": "mypreflight",
   "private": true,
-  "license": "proprietary",
+  "license": "Unlicense",
+  "homepage": "https://mypreflight.io",
   "scripts": {
     "build": "nest build",
     "start": "node dist/src/main",
@@ -15,54 +16,52 @@
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "test": "jest",
-    "test:functional": "npx cucumber-js --require ./features/_context/**/*.ts --require-module ts-node/register"
+    "test:functional": "npx cucumber-js --require ./features/_context/**/*.ts --require-module tsx/cjs"
   },
   "dependencies": {
-    "@nestjs/cache-manager": "^3.0.1",
-    "@nestjs/common": "^11.1.6",
-    "@nestjs/config": "^4.0.2",
-    "@nestjs/core": "^11.1.6",
-    "@nestjs/event-emitter": "^3.0.1",
-    "@nestjs/microservices": "^11.1.6",
-    "@nestjs/platform-express": "^11.1.6",
-    "@nestjs/swagger": "^11.2.0",
-    "@types/uuid": "^9.0.8",
-    "cache-manager": "^7.1.1",
+    "@nestjs/cache-manager": "^12.0.0",
+    "@nestjs/common": "^12.0.1",
+    "@nestjs/config": "^12.0.0",
+    "@nestjs/core": "^12.0.1",
+    "@nestjs/platform-express": "^12.0.1",
+    "@nestjs/swagger": "^12.0.1",
+    "cache-manager": "^7.2.9",
     "class-transformer": "^0.5.1",
-    "class-validator": "^0.14.2",
-    "helmet": "^8.1.0",
-    "keyv": "^5.5.0",
-    "rxjs": "^7.8.2",
-    "uuid": "^9.0.1"
+    "class-validator": "^0.15.1",
+    "helmet": "^8.3.0",
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@cucumber/cucumber": "^11.3.0",
-    "@eslint/eslintrc": "^3.3.1",
-    "@eslint/js": "^9.22.0",
-    "@nestjs/cli": "^11.0.10",
-    "@nestjs/schematics": "^11.0.7",
-    "@nestjs/testing": "^11.1.6",
-    "@types/express": "^5.0.3",
-    "@types/jest": "^29.5.14",
-    "@types/node": "^20.19.10",
-    "@types/supertest": "^6.0.3",
-    "@typescript-eslint/eslint-plugin": "^8.26.1",
-    "@typescript-eslint/parser": "^8.0.0",
-    "axios": "^1.11.0",
-    "eslint": "^9.33.0",
-    "eslint-config-prettier": "^9.1.2",
-    "eslint-plugin-prettier": "^5.5.4",
-    "globals": "^16.3.0",
-    "jest": "^29.7.0",
-    "prettier": "^3.6.2",
-    "prettier-plugin-gherkin": "^3.1.2",
-    "source-map-support": "^0.5.21",
-    "ts-jest": "^29.4.1",
-    "ts-loader": "^9.5.2",
-    "ts-node": "^10.9.2",
-    "tsconfig-paths": "^4.2.0",
-    "typescript": "^5.9.2",
-    "typescript-eslint": "^8.39.0"
+    "@cucumber/cucumber": "^13.2.1",
+    "@eslint/eslintrc": "^3.3.6",
+    "@eslint/js": "^10.0.1",
+    "@nestjs/cli": "^12.0.0",
+    "@nestjs/schematics": "^12.0.0",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26",
+    "@typescript-eslint/eslint-plugin": "^8.67.0",
+    "@typescript-eslint/parser": "^8.67.0",
+    "axios": "^1.19.0",
+    "eslint": "^10.8.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
+    "globals": "^17.11.0",
+    "jest": "^30.4.2",
+    "prettier": "^3.9.6",
+    "prettier-plugin-gherkin": "^4.0.0",
+    "ts-jest": "^29.4.12",
+    "tsx": "^4.23.12",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0",
+    "uuid": "^14.0.1"
+  },
+  "overrides": {
+    "@istanbuljs/load-nyc-config": {
+      "js-yaml": "^4.1.1"
+    },
+    "glob@>=9.0.0 <14.0.2": "^14.0.4",
+    "minimatch@>=7.0.0 <11.0.1": "^11.0.5"
   },
   "jest": {
     "moduleFileExtensions": [
@@ -82,7 +81,13 @@
     "testEnvironment": "node"
   },
   "engines": {
-    "node": ">=24",
-    "npm": ">=11"
+    "node": ">=26",
+    "npm": ">=12"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "@scarf/scarf@1.4.0": true,
+    "esbuild@0.28.2": true,
+    "unrs-resolver@1.12.2": true
   }
 }

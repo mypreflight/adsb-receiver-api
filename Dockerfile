@@ -1,5 +1,6 @@
-FROM node:24-alpine AS alpine-node-base
+FROM node:26-alpine AS alpine-node-base
 RUN apk --no-cache add curl
+RUN npm install -g npm@12
 
 FROM alpine-node-base AS development
 WORKDIR /app
@@ -15,7 +16,7 @@ COPY --chown=node:node --from=development /app/node_modules ./node_modules
 COPY --chown=node:node . .
 RUN npm run build
 ENV NODE_ENV="production"
-RUN npm ci --only=production && npm cache clean --force
+RUN npm ci --omit=dev && npm cache clean --force
 USER node
 
 FROM alpine-node-base AS production
