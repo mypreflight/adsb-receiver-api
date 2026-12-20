@@ -12,7 +12,8 @@ locals {
   secret_values = {
     ADMIN_TOKEN  = var.admin_token
     CLIENT_TOKEN = var.client_token
+    READER_TOKEN = var.reader_token
   }
 
-  secret_names = toset(["ADMIN_TOKEN", "CLIENT_TOKEN"])
+  secret_names = toset(["ADMIN_TOKEN", "CLIENT_TOKEN", "READER_TOKEN"])
 }

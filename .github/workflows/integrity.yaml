@@ -43,6 +43,7 @@ jobs:
     env:
       TF_VAR_admin_token: 'unused-in-plans'
       TF_VAR_client_token: 'unused-in-plans'
+      TF_VAR_reader_token: 'unused-in-plans'
       TF_VAR_cloudflare_tunnel_token: 'unused-in-plans'
     steps:
       - name: 'Checkout repository'

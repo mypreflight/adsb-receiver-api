@@ -24,6 +24,10 @@ Given('I use admin token', async () => {
   apiToken = 'admin-token';
 });
 
+Given('I use reader token', async () => {
+  apiToken = 'reader-token';
+});
+
 Given('I do not use token', async () => {
   apiToken = null;
 });
@@ -72,6 +76,27 @@ Then('the response body should contain:', async function (docString: string) {
 
   deepCompare(actual, expected);
 });
+
+Then(
+  'the response body should not include callsign {string}',
+  (callsign: string) => {
+    const callsigns = (apiResponse.data as { callsign: string }[]).map(
+      (item) => item.callsign,
+    );
+    expect(callsigns).not.toContain(callsign);
+  },
+);
+
+Then(
+  'the response body item with callsign {string} should contain:',
+  (callsign: string, docString: string) => {
+    const item = (apiResponse.data as { callsign: string }[]).find(
+      (entry) => entry.callsign === callsign,
+    );
+    expect(item).toBeDefined();
+    deepCompare(item, JSON.parse(docString));
+  },
+);
 
 Then('I dump response', () => {
   console.log(JSON.stringify(apiResponse.data));

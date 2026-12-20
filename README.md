@@ -83,14 +83,15 @@ docker compose down
 
 ### Authorization
 
-There are two bearer tokens, both set in `.env`. There are no user accounts and nothing is persisted.
+There are three bearer tokens, all set in `.env`. There are no user accounts and nothing is persisted.
 
-| Token          | Who holds it        | What it unlocks                        |
-| -------------- | ------------------- | -------------------------------------- |
-| `CLIENT_TOKEN` | the transponder app | publishing position reports            |
-| `ADMIN_TOKEN`  | the platform        | clearing the track of a given callsign |
+| Token          | Who holds it        | What it unlocks                                                   |
+| -------------- | ------------------- | ----------------------------------------------------------------- |
+| `CLIENT_TOKEN` | the transponder app | publishing position reports                                       |
+| `READER_TOKEN` | the platform        | listing the latest position of every callsign                     |
+| `ADMIN_TOKEN`  | the platform        | everything the reader token does, and clearing a callsign's track |
 
-Reading a track needs no token at all — a real ADS-B signal is not authenticated either.
+Reading one callsign's track needs no token.
 
 ## Usage
 
@@ -125,6 +126,10 @@ properties are rejected outright, so a malformed report gets a `400` instead of 
 
 Reports accumulate per callsign rather than overwriting, so `GET /api/v1/position/DLH1234` returns the whole track in
 chronological order. An unknown callsign returns an empty array, not a `404`.
+
+`GET /api/v1/position` lists one report per callsign, the one with the latest date, with `receivedAt`: when the
+receiver took it, by its own clock. `?maxAgeSeconds=600` leaves out callsigns whose latest report arrived longer ago
+than that, which is how a reader drops an aircraft whose Transponder has gone quiet without trusting the sim PC's clock.
 
 ## Testing
 

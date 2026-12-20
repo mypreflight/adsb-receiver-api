@@ -56,6 +56,7 @@ jobs:
     env:
       TF_VAR_admin_token: ${{ secrets.ADMIN_TOKEN }}
       TF_VAR_client_token: ${{ secrets.CLIENT_TOKEN }}
+      TF_VAR_reader_token: ${{ secrets.READER_TOKEN }}
       TF_VAR_cloudflare_tunnel_token: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}
     steps:
       - name: 'Checkout repository'
