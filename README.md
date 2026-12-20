@@ -88,10 +88,8 @@ There are three bearer tokens, all set in `.env`. There are no user accounts and
 | Token          | Who holds it        | What it unlocks                                                   |
 | -------------- | ------------------- | ----------------------------------------------------------------- |
 | `CLIENT_TOKEN` | the transponder app | publishing position reports                                       |
-| `READER_TOKEN` | the platform        | listing the latest position of every callsign                     |
+| `READER_TOKEN` | the platform        | reading a callsign's track and the latest position of every one   |
 | `ADMIN_TOKEN`  | the platform        | everything the reader token does, and clearing a callsign's track |
-
-Reading one callsign's track needs no token.
 
 ## Usage
 
