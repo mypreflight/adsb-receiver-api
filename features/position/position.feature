@@ -1,5 +1,15 @@
 Feature: I can set and get position report
 
+  Scenario: I cannot read a callsign's track without a token
+    Given I do not use token
+    When I send a "GET" request to "/api/v1/position/DLH1234"
+    Then the response status should be 401
+
+  Scenario: I cannot read a callsign's track with the Transponder's token
+    Given I use client token
+    When I send a "GET" request to "/api/v1/position/DLH1234"
+    Then the response status should be 403
+
   Scenario: I manage position report
     # reset cache before test
     Given I use admin token
@@ -48,7 +58,7 @@ Feature: I can set and get position report
     Then the response status should be 204
 
     # check position report
-    Given I do not use token
+    Given I use reader token
     When I send a "GET" request to "/api/v1/position/DLH1234"
     Then the response status should be 200
     And the response body should contain:
@@ -93,7 +103,7 @@ Feature: I can set and get position report
     Then the response status should be 204
 
     # check if position report is cleared
-    Given I do not use token
+    Given I use reader token
     When I send a "GET" request to "/api/v1/position/DLH1234"
     Then the response status should be 200
     And the response body should contain:

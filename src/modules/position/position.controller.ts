@@ -82,13 +82,20 @@ export class PositionController {
     return this.positionStore.listLatest(query.maxAgeSeconds);
   }
 
-  @ApiOperation({ summary: 'Get aircraft position by callsign' })
+  @ApiOperation({
+    summary: 'Get aircraft position by callsign',
+    description:
+      'Every report of the callsign, oldest first. Takes the reader or admin token.',
+  })
+  @ApiBearerAuth('access-token')
   @ApiOkResponse({
     type: CreatePositionResponse,
     isArray: true,
   })
   @ApiUnauthorizedResponse({ type: UnauthorizedResponse })
+  @ApiForbiddenResponse({ type: ForbiddenRequest })
   @Get('/:callsign')
+  @UseGuards(ReaderGuard)
   async getForCallsign(
     @Param('callsign') callsign: string,
   ): Promise<CreatePositionResponse[]> {
