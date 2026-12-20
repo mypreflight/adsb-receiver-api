@@ -37,7 +37,7 @@ variable "cloudflared_image" {
 
 variable "app_secrets_version" {
   type    = number
-  default = 4
+  default = 5
 }
 
 variable "admin_token" {
@@ -48,6 +48,17 @@ variable "admin_token" {
   validation {
     condition     = length(var.admin_token) > 0
     error_message = "Set TF_VAR_admin_token."
+  }
+}
+
+variable "reader_token" {
+  type      = string
+  sensitive = true
+  ephemeral = true
+
+  validation {
+    condition     = length(var.reader_token) > 0
+    error_message = "Set TF_VAR_reader_token."
   }
 }
 

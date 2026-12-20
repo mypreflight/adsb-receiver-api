@@ -9,7 +9,7 @@ import { Request } from 'express';
 import { Observable } from 'rxjs';
 
 abstract class AbstractGuard implements CanActivate {
-  protected constructor(private authToken: string | undefined) {}
+  protected constructor(private authTokens: (string | undefined)[]) {}
 
   canActivate(
     context: ExecutionContext,
@@ -31,20 +31,36 @@ abstract class AbstractGuard implements CanActivate {
   }
 
   isTokenValid(token: string): boolean {
-    return token === this.authToken;
+    return this.authTokens.some(
+      (authToken) => authToken !== undefined && authToken === token,
+    );
   }
 }
 
 @Injectable()
 export class ClientGuard extends AbstractGuard {
   constructor(configService: ConfigService) {
-    super(configService.get<string>('CLIENT_TOKEN'));
+    super([configService.get<string>('CLIENT_TOKEN')]);
   }
 }
 
 @Injectable()
 export class AdminGuard extends AbstractGuard {
   constructor(configService: ConfigService) {
-    super(configService.get<string>('ADMIN_TOKEN'));
+    super([configService.get<string>('ADMIN_TOKEN')]);
+  }
+}
+
+/**
+ * Reading positions takes the platform's token, never the Transponder's: the
+ * client token ships inside every installed Transponder, so it proves nothing.
+ */
+@Injectable()
+export class ReaderGuard extends AbstractGuard {
+  constructor(configService: ConfigService) {
+    super([
+      configService.get<string>('READER_TOKEN'),
+      configService.get<string>('ADMIN_TOKEN'),
+    ]);
   }
 }
